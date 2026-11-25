@@ -1,0 +1,476 @@
+
+C:\>databricks catalogs list -p saffron
+Name                                                                                                                                                                                                                         Type                    Comment
+workspace                                                                                                                                                                                                                    MANAGED_CATALOG
+claims                                                                                                                                                                                                                       MANAGED_CATALOG         Saffron Shield claims lakehouse
+system                                                                                                                                                                                                                       SYSTEM_CATALOG          System catalog (auto-created)
+samples                                                                                                                                                                                                                      SYSTEM_CATALOG          These sample datasets are made available by third party data providers as well as open data sources. You can learn more about each data set by clicking on each one.
+
+To discover more instantly available, free data sets across a wide range of industry use cases, visit [Databricks Marketplace](/marketplace).
+
+Please note that the third party data sets represent a reduced portion of the available data attributes, volume, and data types available from providers, and are intended for educational rather than production purposes.
+dev_cat                                                                                                                                                                                                                      MANAGED_CATALOG
+uat                                                                                                                                                                                                                          MANAGED_CATALOG
+local                                                                                                                                                                                                                        MANAGED_CATALOG
+prod                                                                                                                                                                                                                         MANAGED_CATALOG
+cat_connection_pg_catalog                                                                                                                                                                                                    FOREIGN_CATALOG
+cyntexa_prod                                                                                                                                                                                                                 MANAGED_CATALOG
+cyntexa_dev                                                                                                                                                                                                                  MANAGED_CATALOG
+cyntexa_uat                                                                                                                                                                                                                  MANAGED_CATALOG
+dev                                                                                                                                                                                                                          MANAGED_CATALOG
+proj                                                                                                                                                                                                                         MANAGED_CATALOG
+cyntexa_pg                                                                                                                                                                                                                   MANAGED_ONLINE_CATALOG
+de_dev                                                                                                                                                                                                                       MANAGED_CATALOG
+de_uat                                                                                                                                                                                                                       MANAGED_CATALOG
+de_prod                                                                                                                                                                                                                      MANAGED_CATALOG
+bakehouse_dabs_dev                                                                                                                                                                                                           MANAGED_CATALOG
+bakehouse_dabs_prod                                                                                                                                                                                                          MANAGED_CATALOG
+vp_rp20040126                                                                                                                                                                                                                MANAGED_CATALOG
+fk_t12                                                                                                                                                                                                                       MANAGED_CATALOG
+tpca                                                                                                                                                                                                                         MANAGED_CATALOG
+iap_main                                                                                                                                                                                                                     MANAGED_CATALOG
+dlt_retail                                                                                                                                                                                                                   MANAGED_CATALOG                                                                                                                                                                                                                                                                                        C:\>databricks fs cp "C:\Users\RATAN PATEL\Desktop\DE Paper 1 - Data Set\raw\claims_holdback\batch_007.json" dbfs:/Volumes/claims/raw/landing/cli_check/batch_007.json --profile saffron                                                                                                                                                                Error: no such directory: /Volumes/claims/raw/landing/cli_check                                                                                                                                                                                                                                                                                         C:\>databricks fs mkdirs dbfs:/Volumes/claims/raw/landing/cli_check/ --profile saffron                                                                                                                                                                                                                                                                  C:\>databricks fs cp "C:\Users\RATAN PATEL\Desktop\DE Paper 1 - Data Set\raw\claims_holdback\batch_007.json" dbfs:/Volumes/claims/raw/landing/cli_check/batch_007.json --profile saffron                                                                                                                                                                C:\Users\RATAN PATEL\Desktop\DE Paper 1 - Data Set\raw\claims_holdback\batch_007.json -> dbfs:/Volumes/claims/raw/landing/cli_check/batch_007.json                                                                                                                                                                                                      C:\>databricks fs ls dbfs:/Volumes/claims/raw/landing/cli_check/ --profile saffron                                                                                          batch_007.json                                                                                                                                                                                                                                                                                                                                          C:\>databricks jobs run-now <474697014359182> --no-wait -p saffron                                                                                                          The system cannot find the file specified.                                                                                                                                                                                                                                                                                                              C:\>databricks jobs run-now 474697014359182 --no-wait -p saffron
+{
+  ←[34;1m"number_in_job"←[0m: ←[36m827821756894165←[0m,
+  ←[34;1m"run_id"←[0m: ←[36m827821756894165←[0m
+}
+
+C:\>databricks jobs run-now 474697014359182 --no-wait -p saffron
+{
+  ←[34;1m"number_in_job"←[0m: ←[36m632000923960474←[0m,
+  ←[34;1m"run_id"←[0m: ←[36m632000923960474←[0m
+}
+
+C:\>databricks jobs get-run 827821756894165 -p saffron
+{
+  ←[34;1m"cleanup_duration"←[0m: ←[36m0←[0m,
+  ←[34;1m"creator_user_name"←[0m: ←[32m"rahulpatel@cyntexa.com"←[0m,
+  ←[34;1m"effective_performance_target"←[0m: ←[32m"PERFORMANCE_OPTIMIZED"←[0m,
+  ←[34;1m"end_time"←[0m: ←[36m1794552518214←[0m,
+  ←[34;1m"execution_duration"←[0m: ←[36m0←[0m,
+  ←[34;1m"job_id"←[0m: ←[36m474697014359182←[0m,
+  ←[34;1m"job_parameters"←[0m: [
+    {
+      ←[34;1m"default"←[0m: ←[32m"claims"←[0m,
+      ←[34;1m"name"←[0m: ←[32m"catalog"←[0m
+    }
+  ],
+  ←[34;1m"job_run_id"←[0m: ←[36m827821756894165←[0m,
+  ←[34;1m"number_in_job"←[0m: ←[36m827821756894165←[0m,
+  ←[34;1m"original_attempt_run_id"←[0m: ←[36m827821756894165←[0m,
+  ←[34;1m"run_duration"←[0m: ←[36m218495←[0m,
+  ←[34;1m"run_id"←[0m: ←[36m827821756894165←[0m,
+  ←[34;1m"run_name"←[0m: ←[32m"Claims ETL with DQ Gate"←[0m,
+  ←[34;1m"run_page_url"←[0m: ←[32m"https://dbc-5900cfd5-17f5.cloud.databricks.com/?o=7474648669865424#job/474697014359182/run/827821756894165"←[0m,
+  ←[34;1m"run_type"←[0m: ←[32m"JOB_RUN"←[0m,
+  ←[34;1m"setup_duration"←[0m: ←[36m0←[0m,
+  ←[34;1m"start_time"←[0m: ←[36m1794551879757←[0m,
+  ←[34;1m"state"←[0m: {
+    ←[34;1m"life_cycle_state"←[0m: ←[32m"TERMINATED"←[0m,
+    ←[34;1m"result_state"←[0m: ←[32m"SUCCESS"←[0m,
+    ←[34;1m"state_message"←[0m: ←[32m""←[0m,
+    ←[34;1m"user_cancelled_or_timedout"←[0m: ←[31mfalse←[0m
+  },
+  ←[34;1m"status"←[0m: {
+    ←[34;1m"state"←[0m: ←[32m"TERMINATED"←[0m,
+    ←[34;1m"termination_details"←[0m: {
+      ←[34;1m"code"←[0m: ←[32m"SUCCESS"←[0m,
+      ←[34;1m"message"←[0m: ←[32m""←[0m,
+      ←[34;1m"type"←[0m: ←[32m"SUCCESS"←[0m
+    }
+  },
+  ←[34;1m"tasks"←[0m: [
+    {
+      ←[34;1m"attempt_number"←[0m: ←[36m0←[0m,
+      ←[34;1m"cleanup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"depends_on"←[0m: [
+        {
+          ←[34;1m"outcome"←[0m: ←[32m"true"←[0m,
+          ←[34;1m"task_key"←[0m: ←[32m"dq_gate"←[0m
+        }
+      ],
+      ←[34;1m"effective_performance_target"←[0m: ←[32m"PERFORMANCE_OPTIMIZED"←[0m,
+      ←[34;1m"end_time"←[0m: ←[36m1794551982533←[0m,
+      ←[34;1m"execution_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"notebook_task"←[0m: {
+        ←[34;1m"notebook_path"←[0m: ←[32m"/Workspace/Users/rahulpatel@cyntexa.com/DataEngineering-Project/DE_Assign_1 - Saffron Shield/notebooks/03_gold_notebook"←[0m,
+        ←[34;1m"source"←[0m: ←[32m"WORKSPACE"←[0m
+      },
+      ←[34;1m"run_id"←[0m: ←[36m638455607963329←[0m,
+      ←[34;1m"run_if"←[0m: ←[32m"ALL_SUCCESS"←[0m,
+      ←[34;1m"run_page_url"←[0m: ←[32m"https://dbc-5900cfd5-17f5.cloud.databricks.com/?o=7474648669865424#job/474697014359182/run/638455607963329"←[0m,
+      ←[34;1m"setup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"start_time"←[0m: ←[36m1794551982533←[0m,
+      ←[34;1m"state"←[0m: {
+        ←[34;1m"life_cycle_state"←[0m: ←[32m"SKIPPED"←[0m,
+        ←[34;1m"result_state"←[0m: ←[32m"UPSTREAM_FAILED"←[0m,
+        ←[34;1m"state_message"←[0m: ←[32m"An upstream task failed."←[0m,
+        ←[34;1m"user_cancelled_or_timedout"←[0m: ←[31mfalse←[0m
+      },
+      ←[34;1m"status"←[0m: {
+        ←[34;1m"state"←[0m: ←[32m"TERMINATED"←[0m,
+        ←[34;1m"termination_details"←[0m: {
+          ←[34;1m"code"←[0m: ←[32m"SKIPPED"←[0m,
+          ←[34;1m"message"←[0m: ←[32m"An upstream task failed."←[0m,
+          ←[34;1m"type"←[0m: ←[32m"SUCCESS"←[0m
+        }
+      },
+      ←[34;1m"task_key"←[0m: ←[32m"publish_gold"←[0m
+    },
+    {
+      ←[34;1m"attempt_number"←[0m: ←[36m1←[0m,
+      ←[34;1m"cleanup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"depends_on"←[0m: [
+        {
+          ←[34;1m"outcome"←[0m: ←[32m"true"←[0m,
+          ←[34;1m"task_key"←[0m: ←[32m"dq_gate"←[0m
+        }
+      ],
+      ←[34;1m"effective_performance_target"←[0m: ←[32m"PERFORMANCE_OPTIMIZED"←[0m,
+      ←[34;1m"end_time"←[0m: ←[36m1794552070911←[0m,
+      ←[34;1m"execution_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"notebook_task"←[0m: {
+        ←[34;1m"notebook_path"←[0m: ←[32m"/Workspace/Users/rahulpatel@cyntexa.com/DataEngineering-Project/DE_Assign_1 - Saffron Shield/notebooks/03_gold_notebook"←[0m,
+        ←[34;1m"source"←[0m: ←[32m"WORKSPACE"←[0m
+      },
+      ←[34;1m"run_id"←[0m: ←[36m523163334014328←[0m,
+      ←[34;1m"run_if"←[0m: ←[32m"ALL_SUCCESS"←[0m,
+      ←[34;1m"run_page_url"←[0m: ←[32m"https://dbc-5900cfd5-17f5.cloud.databricks.com/?o=7474648669865424#job/474697014359182/run/523163334014328"←[0m,
+      ←[34;1m"setup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"start_time"←[0m: ←[36m1794552070911←[0m,
+      ←[34;1m"state"←[0m: {
+        ←[34;1m"life_cycle_state"←[0m: ←[32m"SKIPPED"←[0m,
+        ←[34;1m"result_state"←[0m: ←[32m"UPSTREAM_FAILED"←[0m,
+        ←[34;1m"state_message"←[0m: ←[32m"An upstream task failed."←[0m,
+        ←[34;1m"user_cancelled_or_timedout"←[0m: ←[31mfalse←[0m
+      },
+      ←[34;1m"status"←[0m: {
+        ←[34;1m"state"←[0m: ←[32m"TERMINATED"←[0m,
+        ←[34;1m"termination_details"←[0m: {
+          ←[34;1m"code"←[0m: ←[32m"SKIPPED"←[0m,
+          ←[34;1m"message"←[0m: ←[32m"An upstream task failed."←[0m,
+          ←[34;1m"type"←[0m: ←[32m"SUCCESS"←[0m
+        }
+      },
+      ←[34;1m"task_key"←[0m: ←[32m"publish_gold"←[0m
+    },
+    {
+      ←[34;1m"attempt_number"←[0m: ←[36m2←[0m,
+      ←[34;1m"cleanup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"depends_on"←[0m: [
+        {
+          ←[34;1m"outcome"←[0m: ←[32m"true"←[0m,
+          ←[34;1m"task_key"←[0m: ←[32m"dq_gate"←[0m
+        }
+      ],
+      ←[34;1m"effective_performance_target"←[0m: ←[32m"PERFORMANCE_OPTIMIZED"←[0m,
+      ←[34;1m"end_time"←[0m: ←[36m1794552517802←[0m,
+      ←[34;1m"execution_duration"←[0m: ←[36m28000←[0m,
+      ←[34;1m"notebook_task"←[0m: {
+        ←[34;1m"notebook_path"←[0m: ←[32m"/Workspace/Users/rahulpatel@cyntexa.com/DataEngineering-Project/DE_Assign_1 - Saffron Shield/notebooks/03_gold_notebook"←[0m,
+        ←[34;1m"source"←[0m: ←[32m"WORKSPACE"←[0m
+      },
+      ←[34;1m"run_id"←[0m: ←[36m409157292458027←[0m,
+      ←[34;1m"run_if"←[0m: ←[32m"ALL_SUCCESS"←[0m,
+      ←[34;1m"run_page_url"←[0m: ←[32m"https://dbc-5900cfd5-17f5.cloud.databricks.com/?o=7474648669865424#job/474697014359182/run/409157292458027"←[0m,
+      ←[34;1m"setup_duration"←[0m: ←[36m1000←[0m,
+      ←[34;1m"start_time"←[0m: ←[36m1794552488320←[0m,
+      ←[34;1m"state"←[0m: {
+        ←[34;1m"life_cycle_state"←[0m: ←[32m"TERMINATED"←[0m,
+        ←[34;1m"result_state"←[0m: ←[32m"SUCCESS"←[0m,
+        ←[34;1m"state_message"←[0m: ←[32m""←[0m,
+        ←[34;1m"user_cancelled_or_timedout"←[0m: ←[31mfalse←[0m
+      },
+      ←[34;1m"status"←[0m: {
+        ←[34;1m"state"←[0m: ←[32m"TERMINATED"←[0m,
+        ←[34;1m"termination_details"←[0m: {
+          ←[34;1m"code"←[0m: ←[32m"SUCCESS"←[0m,
+          ←[34;1m"message"←[0m: ←[32m""←[0m,
+          ←[34;1m"type"←[0m: ←[32m"SUCCESS"←[0m
+        }
+      },
+      ←[34;1m"task_key"←[0m: ←[32m"publish_gold"←[0m
+    },
+    {
+      ←[34;1m"attempt_number"←[0m: ←[36m0←[0m,
+      ←[34;1m"cleanup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"depends_on"←[0m: [
+        {
+          ←[34;1m"task_key"←[0m: ←[32m"ingest_silver"←[0m
+        }
+      ],
+      ←[34;1m"effective_performance_target"←[0m: ←[32m"PERFORMANCE_OPTIMIZED"←[0m,
+      ←[34;1m"end_time"←[0m: ←[36m1794551982273←[0m,
+      ←[34;1m"execution_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"notebook_task"←[0m: {
+        ←[34;1m"notebook_path"←[0m: ←[32m"/Workspace/Users/rahulpatel@cyntexa.com/DataEngineering-Project/DE_Assign_2 - Saffron Shield/workflow/dq_check"←[0m,
+        ←[34;1m"source"←[0m: ←[32m"WORKSPACE"←[0m
+      },
+      ←[34;1m"run_id"←[0m: ←[36m515409290483131←[0m,
+      ←[34;1m"run_if"←[0m: ←[32m"ALL_SUCCESS"←[0m,
+      ←[34;1m"run_page_url"←[0m: ←[32m"https://dbc-5900cfd5-17f5.cloud.databricks.com/?o=7474648669865424#job/474697014359182/run/515409290483131"←[0m,
+      ←[34;1m"setup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"start_time"←[0m: ←[36m1794551981867←[0m,
+      ←[34;1m"state"←[0m: {
+        ←[34;1m"life_cycle_state"←[0m: ←[32m"INTERNAL_ERROR"←[0m,
+        ←[34;1m"result_state"←[0m: ←[32m"FAILED"←[0m,
+        ←[34;1m"state_message"←[0m: ←[32m"Unable to access the notebook \"/Workspace/Users/rahulpatel@cyntexa.com/DataEngineering-Project/DE_Assign_2 - Saffron Shield/workflow/dq_check\" in the workspace. Either it does not exist, or the identity used to run this job, rahulpatel@cyntexa.com, lacks the required permissions."←[0m,
+        ←[34;1m"user_cancelled_or_timedout"←[0m: ←[31mfalse←[0m
+      },
+      ←[34;1m"status"←[0m: {
+        ←[34;1m"state"←[0m: ←[32m"TERMINATED"←[0m,
+        ←[34;1m"termination_details"←[0m: {
+          ←[34;1m"code"←[0m: ←[32m"RESOURCE_NOT_FOUND"←[0m,
+          ←[34;1m"message"←[0m: ←[32m"Unable to access the notebook \"/Workspace/Users/rahulpatel@cyntexa.com/DataEngineering-Project/DE_Assign_2 - Saffron Shield/workflow/dq_check\" in the workspace. Either it does not exist, or the identity used to run this job, rahulpatel@cyntexa.com, lacks the required permissions."←[0m,
+          ←[34;1m"type"←[0m: ←[32m"CLIENT_ERROR"←[0m
+        }
+      },
+      ←[34;1m"task_key"←[0m: ←[32m"dq_check"←[0m
+    },
+    {
+      ←[34;1m"attempt_number"←[0m: ←[36m1←[0m,
+      ←[34;1m"cleanup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"depends_on"←[0m: [
+        {
+          ←[34;1m"task_key"←[0m: ←[32m"ingest_silver"←[0m
+        }
+      ],
+      ←[34;1m"effective_performance_target"←[0m: ←[32m"PERFORMANCE_OPTIMIZED"←[0m,
+      ←[34;1m"end_time"←[0m: ←[36m1794552070550←[0m,
+      ←[34;1m"execution_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"notebook_task"←[0m: {
+        ←[34;1m"notebook_path"←[0m: ←[32m"/Workspace/Users/rahulpatel@cyntexa.com/DataEngineering-Project/DE_Assign_2 - Saffron Shield/workflow/dq_check"←[0m,
+        ←[34;1m"source"←[0m: ←[32m"WORKSPACE"←[0m
+      },
+      ←[34;1m"run_id"←[0m: ←[36m239922047228440←[0m,
+      ←[34;1m"run_if"←[0m: ←[32m"ALL_SUCCESS"←[0m,
+      ←[34;1m"run_page_url"←[0m: ←[32m"https://dbc-5900cfd5-17f5.cloud.databricks.com/?o=7474648669865424#job/474697014359182/run/239922047228440"←[0m,
+      ←[34;1m"setup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"start_time"←[0m: ←[36m1794552070136←[0m,
+      ←[34;1m"state"←[0m: {
+        ←[34;1m"life_cycle_state"←[0m: ←[32m"INTERNAL_ERROR"←[0m,
+        ←[34;1m"result_state"←[0m: ←[32m"FAILED"←[0m,
+        ←[34;1m"state_message"←[0m: ←[32m"Unable to access the notebook \"/Workspace/Users/rahulpatel@cyntexa.com/DataEngineering-Project/DE_Assign_2 - Saffron Shield/workflow/dq_check\" in the workspace. Either it does not exist, or the identity used to run this job, rahulpatel@cyntexa.com, lacks the required permissions."←[0m,
+        ←[34;1m"user_cancelled_or_timedout"←[0m: ←[31mfalse←[0m
+      },
+      ←[34;1m"status"←[0m: {
+        ←[34;1m"state"←[0m: ←[32m"TERMINATED"←[0m,
+        ←[34;1m"termination_details"←[0m: {
+          ←[34;1m"code"←[0m: ←[32m"RESOURCE_NOT_FOUND"←[0m,
+          ←[34;1m"message"←[0m: ←[32m"Unable to access the notebook \"/Workspace/Users/rahulpatel@cyntexa.com/DataEngineering-Project/DE_Assign_2 - Saffron Shield/workflow/dq_check\" in the workspace. Either it does not exist, or the identity used to run this job, rahulpatel@cyntexa.com, lacks the required permissions."←[0m,
+          ←[34;1m"type"←[0m: ←[32m"CLIENT_ERROR"←[0m
+        }
+      },
+      ←[34;1m"task_key"←[0m: ←[32m"dq_check"←[0m
+    },
+    {
+      ←[34;1m"attempt_number"←[0m: ←[36m2←[0m,
+      ←[34;1m"cleanup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"depends_on"←[0m: [
+        {
+          ←[34;1m"task_key"←[0m: ←[32m"ingest_silver"←[0m
+        }
+      ],
+      ←[34;1m"effective_performance_target"←[0m: ←[32m"PERFORMANCE_OPTIMIZED"←[0m,
+      ←[34;1m"end_time"←[0m: ←[36m1794552486744←[0m,
+      ←[34;1m"execution_duration"←[0m: ←[36m54000←[0m,
+      ←[34;1m"notebook_task"←[0m: {
+        ←[34;1m"notebook_path"←[0m: ←[32m"/Workspace/Users/rahulpatel@cyntexa.com/DataEngineering-Project/DE_Assign_2 - Saffron Shield/R4-workflow job/dq_check"←[0m,
+        ←[34;1m"source"←[0m: ←[32m"WORKSPACE"←[0m
+      },
+      ←[34;1m"queue_duration"←[0m: ←[36m25485←[0m,
+      ←[34;1m"run_id"←[0m: ←[36m810697799945473←[0m,
+      ←[34;1m"run_if"←[0m: ←[32m"ALL_SUCCESS"←[0m,
+      ←[34;1m"run_page_url"←[0m: ←[32m"https://dbc-5900cfd5-17f5.cloud.databricks.com/?o=7474648669865424#job/474697014359182/run/810697799945473"←[0m,
+      ←[34;1m"setup_duration"←[0m: ←[36m28000←[0m,
+      ←[34;1m"start_time"←[0m: ←[36m1794552403810←[0m,
+      ←[34;1m"state"←[0m: {
+        ←[34;1m"life_cycle_state"←[0m: ←[32m"TERMINATED"←[0m,
+        ←[34;1m"queue_reason"←[0m: ←[32m"Queued due to reaching maximum concurrent runs of 1."←[0m,
+        ←[34;1m"result_state"←[0m: ←[32m"SUCCESS"←[0m,
+        ←[34;1m"state_message"←[0m: ←[32m""←[0m,
+        ←[34;1m"user_cancelled_or_timedout"←[0m: ←[31mfalse←[0m
+      },
+      ←[34;1m"status"←[0m: {
+        ←[34;1m"queue_details"←[0m: {
+          ←[34;1m"code"←[0m: ←[32m"MAX_CONCURRENT_RUNS_REACHED"←[0m,
+          ←[34;1m"message"←[0m: ←[32m"Queued due to reaching maximum concurrent runs of 1."←[0m
+        },
+        ←[34;1m"state"←[0m: ←[32m"TERMINATED"←[0m,
+        ←[34;1m"termination_details"←[0m: {
+          ←[34;1m"code"←[0m: ←[32m"SUCCESS"←[0m,
+          ←[34;1m"message"←[0m: ←[32m""←[0m,
+          ←[34;1m"type"←[0m: ←[32m"SUCCESS"←[0m
+        }
+      },
+      ←[34;1m"task_key"←[0m: ←[32m"dq_check"←[0m
+    },
+    {
+      ←[34;1m"attempt_number"←[0m: ←[36m0←[0m,
+      ←[34;1m"cleanup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"effective_performance_target"←[0m: ←[32m"PERFORMANCE_OPTIMIZED"←[0m,
+      ←[34;1m"end_time"←[0m: ←[36m1794551981582←[0m,
+      ←[34;1m"execution_duration"←[0m: ←[36m101000←[0m,
+      ←[34;1m"pipeline_task"←[0m: {
+        ←[34;1m"pipeline_id"←[0m: ←[32m"04696dab-972e-47eb-b49d-02a304d954b6"←[0m
+      },
+      ←[34;1m"run_id"←[0m: ←[36m694447868266484←[0m,
+      ←[34;1m"run_if"←[0m: ←[32m"ALL_SUCCESS"←[0m,
+      ←[34;1m"run_page_url"←[0m: ←[32m"https://dbc-5900cfd5-17f5.cloud.databricks.com/?o=7474648669865424#job/474697014359182/run/694447868266484"←[0m,
+      ←[34;1m"setup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"start_time"←[0m: ←[36m1794551879788←[0m,
+      ←[34;1m"state"←[0m: {
+        ←[34;1m"life_cycle_state"←[0m: ←[32m"TERMINATED"←[0m,
+        ←[34;1m"result_state"←[0m: ←[32m"SUCCESS"←[0m,
+        ←[34;1m"state_message"←[0m: ←[32m""←[0m,
+        ←[34;1m"user_cancelled_or_timedout"←[0m: ←[31mfalse←[0m
+      },
+      ←[34;1m"status"←[0m: {
+        ←[34;1m"state"←[0m: ←[32m"TERMINATED"←[0m,
+        ←[34;1m"termination_details"←[0m: {
+          ←[34;1m"code"←[0m: ←[32m"SUCCESS"←[0m,
+          ←[34;1m"message"←[0m: ←[32m""←[0m,
+          ←[34;1m"type"←[0m: ←[32m"SUCCESS"←[0m
+        }
+      },
+      ←[34;1m"task_key"←[0m: ←[32m"ingest_silver"←[0m
+    },
+    {
+      ←[34;1m"attempt_number"←[0m: ←[36m0←[0m,
+      ←[34;1m"cleanup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"condition_task"←[0m: {
+        ←[34;1m"left"←[0m: ←[32m"{{tasks.dq_check.values.dq_problems}}"←[0m,
+        ←[34;1m"op"←[0m: ←[32m"EQUAL_TO"←[0m,
+        ←[34;1m"right"←[0m: ←[32m"0"←[0m
+      },
+      ←[34;1m"depends_on"←[0m: [
+        {
+          ←[34;1m"task_key"←[0m: ←[32m"dq_check"←[0m
+        }
+      ],
+      ←[34;1m"end_time"←[0m: ←[36m1794551982473←[0m,
+      ←[34;1m"execution_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"run_id"←[0m: ←[36m952671582992496←[0m,
+      ←[34;1m"run_if"←[0m: ←[32m"ALL_SUCCESS"←[0m,
+      ←[34;1m"run_page_url"←[0m: ←[32m"https://dbc-5900cfd5-17f5.cloud.databricks.com/?o=7474648669865424#job/474697014359182/run/952671582992496"←[0m,
+      ←[34;1m"setup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"start_time"←[0m: ←[36m1794551982473←[0m,
+      ←[34;1m"state"←[0m: {
+        ←[34;1m"life_cycle_state"←[0m: ←[32m"SKIPPED"←[0m,
+        ←[34;1m"result_state"←[0m: ←[32m"UPSTREAM_FAILED"←[0m,
+        ←[34;1m"state_message"←[0m: ←[32m"An upstream task failed."←[0m,
+        ←[34;1m"user_cancelled_or_timedout"←[0m: ←[31mfalse←[0m
+      },
+      ←[34;1m"status"←[0m: {
+        ←[34;1m"state"←[0m: ←[32m"TERMINATED"←[0m,
+        ←[34;1m"termination_details"←[0m: {
+          ←[34;1m"code"←[0m: ←[32m"SKIPPED"←[0m,
+          ←[34;1m"message"←[0m: ←[32m"An upstream task failed."←[0m,
+          ←[34;1m"type"←[0m: ←[32m"SUCCESS"←[0m
+        }
+      },
+      ←[34;1m"task_key"←[0m: ←[32m"dq_gate"←[0m
+    },
+    {
+      ←[34;1m"attempt_number"←[0m: ←[36m1←[0m,
+      ←[34;1m"cleanup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"condition_task"←[0m: {
+        ←[34;1m"left"←[0m: ←[32m"{{tasks.dq_check.values.dq_problems}}"←[0m,
+        ←[34;1m"op"←[0m: ←[32m"EQUAL_TO"←[0m,
+        ←[34;1m"right"←[0m: ←[32m"0"←[0m
+      },
+      ←[34;1m"depends_on"←[0m: [
+        {
+          ←[34;1m"task_key"←[0m: ←[32m"dq_check"←[0m
+        }
+      ],
+      ←[34;1m"end_time"←[0m: ←[36m1794552070831←[0m,
+      ←[34;1m"execution_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"run_id"←[0m: ←[36m214625620436403←[0m,
+      ←[34;1m"run_if"←[0m: ←[32m"ALL_SUCCESS"←[0m,
+      ←[34;1m"run_page_url"←[0m: ←[32m"https://dbc-5900cfd5-17f5.cloud.databricks.com/?o=7474648669865424#job/474697014359182/run/214625620436403"←[0m,
+      ←[34;1m"setup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"start_time"←[0m: ←[36m1794552070831←[0m,
+      ←[34;1m"state"←[0m: {
+        ←[34;1m"life_cycle_state"←[0m: ←[32m"SKIPPED"←[0m,
+        ←[34;1m"result_state"←[0m: ←[32m"UPSTREAM_FAILED"←[0m,
+        ←[34;1m"state_message"←[0m: ←[32m"An upstream task failed."←[0m,
+        ←[34;1m"user_cancelled_or_timedout"←[0m: ←[31mfalse←[0m
+      },
+      ←[34;1m"status"←[0m: {
+        ←[34;1m"state"←[0m: ←[32m"TERMINATED"←[0m,
+        ←[34;1m"termination_details"←[0m: {
+          ←[34;1m"code"←[0m: ←[32m"SKIPPED"←[0m,
+          ←[34;1m"message"←[0m: ←[32m"An upstream task failed."←[0m,
+          ←[34;1m"type"←[0m: ←[32m"SUCCESS"←[0m
+        }
+      },
+      ←[34;1m"task_key"←[0m: ←[32m"dq_gate"←[0m
+    },
+    {
+      ←[34;1m"attempt_number"←[0m: ←[36m2←[0m,
+      ←[34;1m"cleanup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"condition_task"←[0m: {
+        ←[34;1m"left"←[0m: ←[32m"{{tasks.dq_check.values.dq_problems}}"←[0m,
+        ←[34;1m"op"←[0m: ←[32m"EQUAL_TO"←[0m,
+        ←[34;1m"outcome"←[0m: ←[32m"true"←[0m,
+        ←[34;1m"right"←[0m: ←[32m"0"←[0m
+      },
+      ←[34;1m"depends_on"←[0m: [
+        {
+          ←[34;1m"task_key"←[0m: ←[32m"dq_check"←[0m
+        }
+      ],
+      ←[34;1m"end_time"←[0m: ←[36m1794552488068←[0m,
+      ←[34;1m"execution_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"run_id"←[0m: ←[36m645353332411155←[0m,
+      ←[34;1m"run_if"←[0m: ←[32m"ALL_SUCCESS"←[0m,
+      ←[34;1m"run_page_url"←[0m: ←[32m"https://dbc-5900cfd5-17f5.cloud.databricks.com/?o=7474648669865424#job/474697014359182/run/645353332411155"←[0m,
+      ←[34;1m"setup_duration"←[0m: ←[36m0←[0m,
+      ←[34;1m"start_time"←[0m: ←[36m1794552487092←[0m,
+      ←[34;1m"state"←[0m: {
+        ←[34;1m"life_cycle_state"←[0m: ←[32m"TERMINATED"←[0m,
+        ←[34;1m"result_state"←[0m: ←[32m"SUCCESS"←[0m,
+        ←[34;1m"state_message"←[0m: ←[32m""←[0m,
+        ←[34;1m"user_cancelled_or_timedout"←[0m: ←[31mfalse←[0m
+      },
+      ←[34;1m"status"←[0m: {
+        ←[34;1m"state"←[0m: ←[32m"TERMINATED"←[0m,
+        ←[34;1m"termination_details"←[0m: {
+          ←[34;1m"code"←[0m: ←[32m"SUCCESS"←[0m,
+          ←[34;1m"message"←[0m: ←[32m""←[0m,
+          ←[34;1m"type"←[0m: ←[32m"SUCCESS"←[0m
+        }
+      },
+      ←[34;1m"task_key"←[0m: ←[32m"dq_gate"←[0m
+    }
+  ],
+  ←[34;1m"trigger"←[0m: ←[32m"ONE_TIME"←[0m
+}
+
+C:\>databricks jobs list-runs --job-id 474697014359182 -p saffron --limit 1databricks jobs list-runs --job-id 474697014359182 -p saffron --limit 1
+Error: invalid argument "1databricks" for "--limit" flag: strconv.ParseInt: parsing "1databricks": invalid syntax
+
+Usage:
+  databricks jobs list-runs [flags]
+
+Flags:
+      --active-only           If active_only is true, only active runs are included in the results; otherwise, lists both active and completed runs.
+      --completed-only        If completed_only is true, only completed runs are included in the results; otherwise, lists both active and completed runs.
+      --expand-tasks          Whether to include task and cluster details in the response.
+  -h, --help                  help for list-runs
+      --job-id int            The job for which to list runs.
+      --limit int             Maximum number of results to return.
+      --offset int            The offset of the first run to return, relative to the most recent run.
+      --run-type RunType      The type of runs to return. Supported values: [JOB_RUN, SUBMIT_RUN, WORKFLOW_RUN]
+      --start-time-from int   Show runs that started _at or after_ this value.
+      --start-time-to int     Show runs that started _at or before_ this value.
+
+Global Flags:
+      --debug            enable debug logging
+  -o, --output type      output type: text or json (default text)
+  -p, --profile string   ~/.databrickscfg profile
+  -t, --target string    bundle target to use (if applicable)
+
+
+C:\>

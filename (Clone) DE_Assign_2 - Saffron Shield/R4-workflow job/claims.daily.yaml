@@ -1,0 +1,45 @@
+resources:
+  jobs:
+    Claims_ETL_with_DQ_Gate:
+      name: Claims ETL with DQ Gate
+      description: "Saffron Shield claims lakehouse ETL: bronze+silver pipeline
+        refresh, then a data-quality gate (dq_problems task value, 0 = healthy)
+        that only allows gold publish when all pre-gold invariants pass. Bad
+        batches are quietly discarded (gold not published)."
+      trigger:
+        pause_status: UNPAUSED
+        file_arrival:
+          url: /Volumes/claims/raw/landing/claims_raw/
+      tasks:
+        - task_key: ingest_silver
+          pipeline_task:
+            pipeline_id: 04696dab-972e-47eb-b49d-02a304d954b6
+          max_retries: 2
+          min_retry_interval_millis: 0
+        - task_key: dq_check
+          depends_on:
+            - task_key: ingest_silver
+          notebook_task:
+            notebook_path: /Workspace/Users/rahulpatel@cyntexa.com/DataEngineering-Project/DE_Assign_2
+              - Saffron Shield/workflow/dq_check
+            source: WORKSPACE
+        - task_key: dq_gate
+          depends_on:
+            - task_key: dq_check
+          condition_task:
+            op: EQUAL_TO
+            left: "{{tasks.dq_check.values.dq_problems}}"
+            right: "0"
+        - task_key: publish_gold
+          depends_on:
+            - task_key: dq_gate
+              outcome: "true"
+          notebook_task:
+            notebook_path: /Workspace/Users/rahulpatel@cyntexa.com/DataEngineering-Project/DE_Assign_1
+              - Saffron Shield/notebooks/03_gold_notebook
+            source: WORKSPACE
+      queue:
+        enabled: true
+      parameters:
+        - name: catalog
+          default: claims

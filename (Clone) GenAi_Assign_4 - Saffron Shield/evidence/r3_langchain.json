@@ -1,0 +1,18 @@
+{
+  "chat_databricks_reply": "A waiting period in health insurance is a specified amount of time, usually ranging from a few months to a year or more, during which an individual is not eligible to receive benefits or coverage for certain medical conditions or services after enrolling in a new health insurance plan.",
+  "chat_openai_reply": "A waiting period in health insurance is a specified amount of time, usually ranging from a few months to a year or more, during which an individual is not eligible to receive benefits for certain medical conditions or services after enrolling in a new health insurance plan.",
+  "waiting_facts": [
+    {
+      "doc_name": "02_Waiting_Periods_Individual_Plans.md",
+      "plan_family": "individual",
+      "initial_waiting_days": 30,
+      "ped_waiting_months": 36
+    },
+    {
+      "doc_name": "03_Waiting_Periods_Group_Plans.md",
+      "plan_family": "group",
+      "initial_waiting_days": 0,
+      "ped_waiting_months": 12
+    }
+  ]
+}

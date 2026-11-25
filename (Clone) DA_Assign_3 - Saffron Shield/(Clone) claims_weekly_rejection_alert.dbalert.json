@@ -1,0 +1,25 @@
+{
+  "evaluation": {
+    "source": {
+      "name": "rejection_rate"
+    },
+    "comparison_operator": "GREATER_THAN",
+    "threshold": {
+      "value": {
+        "double_value": 0.3
+      }
+    },
+    "notification": {}
+  },
+  "schedule": {
+    "quartz_cron_schedule": "0 0 9 ? * MON",
+    "timezone_id": "Asia/Calcutta"
+  },
+  "query_lines": [
+    "SELECT plan_code, week_start, decided_count, rejected_count, rejection_rate",
+    "FROM claims.analytics.weekly_rejection_rate",
+    "WHERE decided_count >= 15",
+    "ORDER BY rejection_rate DESC, week_start DESC",
+    "LIMIT 1"
+  ]
+}

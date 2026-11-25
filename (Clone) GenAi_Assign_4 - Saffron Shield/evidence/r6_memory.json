@@ -1,0 +1,45 @@
+{
+  "turns": [
+    {
+      "turn": 1,
+      "question": "What is the pre-existing disease waiting period on an individual plan?",
+      "standalone_question": "What is the pre-existing disease waiting period on an individual plan?",
+      "answer": "On an individual plan, a PED claim is payable only after 36 months of continuous cover.",
+      "cited_chunk_ids": [
+        "02_Waiting_Periods_Individual_Plans.md#pre-existing-disease-waiting-period",
+        "02_Waiting_Periods_Individual_Plans.md#senior-plan",
+        "02_Waiting_Periods_Individual_Plans.md#how-the-waiting-period-is-checked",
+        "03_Waiting_Periods_Group_Plans.md#pre-existing-disease-waiting-period",
+        "02_Waiting_Periods_Individual_Plans.md#initial-waiting-period"
+      ]
+    },
+    {
+      "turn": 2,
+      "question": "Does moving from Silver to Gold restart that count?",
+      "standalone_question": "Does moving from the Silver plan to the Gold plan within the Saffron Shield policy family restart the 36-month pre-existing disease waiting period count?",
+      "answer": "Moving between Silver and Gold does not restart the count of the 36-month pre-existing disease waiting period.",
+      "cited_chunk_ids": [
+        "02_Waiting_Periods_Individual_Plans.md#pre-existing-disease-waiting-period",
+        "03_Waiting_Periods_Group_Plans.md#pre-existing-disease-waiting-period",
+        "02_Waiting_Periods_Individual_Plans.md#how-the-waiting-period-is-checked",
+        "02_Waiting_Periods_Individual_Plans.md#senior-plan",
+        "02_Waiting_Periods_Individual_Plans.md#initial-waiting-period"
+      ]
+    },
+    {
+      "turn": 3,
+      "question": "And for group plans?",
+      "standalone_question": "Does the 36-month pre-existing disease waiting period in the Saffron Shield policy binder also apply to group plans, remaining uninterrupted by tier changes within the plan family?",
+      "answer": "The 36-month pre-existing disease waiting period applies to individual plans, and moving between Silver and Gold does not restart the count. This waiting period does not apply to group plans, which have a 12-month pre-existing disease waiting period.",
+      "cited_chunk_ids": [
+        "03_Waiting_Periods_Group_Plans.md#pre-existing-disease-waiting-period",
+        "03_Waiting_Periods_Group_Plans.md#how-the-waiting-period-is-checked",
+        "02_Waiting_Periods_Individual_Plans.md#pre-existing-disease-waiting-period",
+        "03_Waiting_Periods_Group_Plans.md#moving-to-an-individual-plan",
+        "03_Waiting_Periods_Group_Plans.md#initial-waiting-period"
+      ]
+    }
+  ],
+  "summary": "The insurance adjuster and policy assistant are discussing the details of plans for a family, focusing on how plan changes affect coverage, with a distinction between individual and group plans. For individual plans, the pre-existing disease waiting period remains at 36 months, regardless of moving between plan tiers like Silver and Gold. In contrast, group plans have a shorter 12-month pre-existing disease waiting period, applying different rules than individual plans.",
+  "trace_id": "tr-45fcd7ee1fbbe7ce76e2aeacb832a4d6"
+}

@@ -1,0 +1,41 @@
+{
+  "r7": "Weekly rejection table + alert",
+  "notebook": "DataEngineering-Project/DA_Assign_3 - Saffron Shield/07_r7_alert (id 3830546521224129)",
+  "table": {
+    "name": "claims.analytics.weekly_rejection_rate",
+    "definition": "per plan_code x Monday-week (week_start of submission date), decided claims only (approved/rejected/settled), plan = version at admission via fact_claims.plan_sk",
+    "plan_weeks": 210,
+    "plans": 4,
+    "weeks": 53,
+    "period": "2025-06-30 to 2026-06-29",
+    "all_week_starts_monday": true,
+    "total_decided": 2699,
+    "overall_rejection_rate": 0.1471,
+    "avg_weekly_rejection_rate": 0.1408
+  },
+  "alert": {
+    "id": 3830546521224131,
+    "url": "/sql/alerts-v2/3830546521224131",
+    "name": "claims_weekly_rejection_alert",
+    "query": "SELECT plan_code, week_start, decided_count, rejected_count, rejection_rate FROM claims.analytics.weekly_rejection_rate WHERE decided_count >= 15 ORDER BY rejection_rate DESC, week_start DESC LIMIT 1",
+    "condition": {
+      "column": "rejection_rate",
+      "operator": "GREATER_THAN",
+      "threshold": 0.30
+    },
+    "schedule": {
+      "quartz_cron": "0 0 9 ? * MON",
+      "human": "weekly, Monday 09:00"
+    },
+    "warehouse_id": "933ecd839574cf8e",
+    "threshold_rationale": "30% is ~2x the 14.1% average weekly rejection rate; the 15-decided floor removes small-sample spikes (weeks with <15 decided claims hit 40% on tiny samples)",
+    "current_offenders": [
+      {"plan_code": "GOLD_IND", "week_start": "2026-05-11", "decided_count": 15, "rejected_count": 5, "rejection_rate": 0.3333},
+      {"plan_code": "GOLD_IND", "week_start": "2026-05-04", "decided_count": 24, "rejected_count": 8, "rejection_rate": 0.3333},
+      {"plan_code": "GOLD_IND", "week_start": "2025-12-01", "decided_count": 19, "rejected_count": 6, "rejection_rate": 0.3158},
+      {"plan_code": "SILVER_IND", "week_start": "2026-05-25", "decided_count": 20, "rejected_count": 6, "rejection_rate": 0.3000},
+      {"plan_code": "SENIOR", "week_start": "2026-05-25", "decided_count": 20, "rejected_count": 6, "rejection_rate": 0.3000},
+      {"plan_code": "GOLD_IND", "week_start": "2026-03-09", "decided_count": 20, "rejected_count": 6, "rejection_rate": 0.3000}
+    ]
+  }
+}
