@@ -1,0 +1,63 @@
+R15 — bundle log (captured 2026-12-02, workspace 7474648669865424, user rahulpatel@cyntexa.com)
+Bundle: hop_capstone, root: the Git folder "GenAi_Assign_5 - Saffron Shield"
+Targets: dev -> catalog hop_dev, prod -> catalog hop_prod; all compute serverless.
+
+$ databricks bundle validate --target dev
+Name: hop_capstone
+Target: dev
+Workspace:
+  User: rahulpatel@cyntexa.com
+  Path: /Workspace/Users/rahulpatel@cyntexa.com/.bundle/hop_capstone/dev
+
+Validation OK!
+
+$ databricks bundle deploy --target dev
+Source-linked deployment is enabled. Deployed resources reference the source files in your working tree instead of separate copies.
+Current Deployment Version: https://dbc-5900cfd5-17f5.cloud.databricks.com/deployments/3188700431426967?version=1
+Created pipelines.hop_sdp
+Created jobs.hop_daily
+Created apps.hop_support_app
+Files: 0 uploaded, 0 deleted
+Resources: 3 created, 0 changed, 0 deleted, 0 unchanged
+
+$ databricks bundle run hop_daily --target dev
+Run URL: https://dbc-5900cfd5-17f5.cloud.databricks.com/jobs/1066027517375186/runs/933352159576721?o=7474648669865424
+
+2026-12-02 08:54:52 "[dev rahulpatel] hop_daily_hop_dev" RUNNING
+2026-12-02 08:57:05 "[dev rahulpatel] hop_daily_hop_dev" TERMINATED SUCCESS
+
+$ databricks bundle validate --target prod
+Name: hop_capstone
+Target: prod
+Workspace:
+  User: rahulpatel@cyntexa.com
+  Path: /Workspace/Users/rahulpatel@cyntexa.com/.bundle/hop_capstone/prod
+
+Validation OK!
+
+$ databricks bundle deploy --target prod
+Uploading bundle files to /Workspace/Users/rahulpatel@cyntexa.com/.bundle/hop_capstone/prod/files...
+Current Deployment Version: https://dbc-5900cfd5-17f5.cloud.databricks.com/deployments/3188700431427043?version=2
+Updated pipelines.hop_sdp
+Files: 1 uploaded, 0 deleted
+Resources: 0 created, 1 changed, 0 deleted, 1 unchanged
+
+$ databricks bundle run hop_daily --target prod
+Run URL: https://dbc-5900cfd5-17f5.cloud.databricks.com/jobs/600600518563853/runs/643718135329656?o=7474648669865424
+
+2026-12-02 09:06:34 "hop_daily_hop_prod" RUNNING
+2026-12-02 09:08:46 "hop_daily_hop_prod" TERMINATED SUCCESS
+
+---
+Row parity verified after the runs (SELECT count(*), sum(order_value), count(DISTINCT order_id)
+over gold.orders_enriched in each catalog):
+  hop       -> 14960 rows, sum(order_value) = 16607028.430000026, 14960 distinct order_ids
+  hop_dev   -> 14960 rows, sum(order_value) = 16607028.430000026, 14960 distinct order_ids
+  hop_prod  -> 14960 rows, sum(order_value) = 16607028.430000026, 14960 distinct order_ids
+Schema parity: hop vs hop_prod identical (28 contract columns); hop vs hop_dev identical.
+
+Notes:
+- The app hop-support-app is deployed once as a workspace app (this workspace is at the
+  Free Edition 3-app limit, so it cannot be created per target); see README.md -> App.
+- The dev deploy above created the app as a bundle resource while it was still part of the
+  bundle; it was later removed from databricks.yml resources and is managed standalone.

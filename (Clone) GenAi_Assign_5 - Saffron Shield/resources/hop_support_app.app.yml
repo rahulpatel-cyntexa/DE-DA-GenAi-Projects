@@ -1,0 +1,6 @@
+# hop-support-app is NOT a bundle resource on purpose:
+# this workspace is at the Free Edition 3-app limit, so the app cannot be
+# created per target. It exists once as a workspace app, deployed from this
+# repo's app/ folder (SNAPSHOT mode) and running at
+# https://hop-support-app-7474648669865424.aws.databricksapps.com
+# See README.md -> App for how it is created and granted permissions.

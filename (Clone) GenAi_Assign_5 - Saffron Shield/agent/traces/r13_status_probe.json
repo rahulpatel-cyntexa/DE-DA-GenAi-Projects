@@ -1,0 +1,16 @@
+{
+  "probe_id": "r13_status_probe",
+  "question": "What's the status of order ORD-40123?",
+  "trace_id": "9d2279e1-fbed-4a12-9ebd-0b8b7347add4",
+  "tool_calls": [
+    {
+      "name": "hop.genai.lookup_order",
+      "args": {
+        "order_id": "ORD-40123"
+      },
+      "result_excerpt": "{\"order_id\": \"ORD-40123\", \"status\": \"delivered\", \"delivery_class\": \"standard\", \"ticket_id\": \"\", \"issue_code\": \"\"}"
+    }
+  ],
+  "final_answer": "Order ORD-40123 is delivered. It is a standard order with a 35-minute promise, delivered 37.97 minutes after acceptance \u2014 2.97 minutes past the promise \u2014 and worth Rs 2199.50. This order has no support ticket.",
+  "cited_chunk_ids": []
+}

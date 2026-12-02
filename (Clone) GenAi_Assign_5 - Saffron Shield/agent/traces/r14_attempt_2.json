@@ -1,0 +1,77 @@
+{
+  "question": "For ORD-50003: was the order late under the right SOP, and what compensation does the customer get?",
+  "attempt": 2,
+  "trace_id": "1977f13b-903b-4c21-8a11-086052db85f1",
+  "route": [
+    "data",
+    "policy",
+    "adjudication",
+    "verifier"
+  ],
+  "specialists": {
+    "data": {
+      "order_facts": {
+        "order_id": "ORD-50003",
+        "status": "delivered",
+        "delivery_class": "standard",
+        "promised_minutes": 35,
+        "order_value": 1240.0,
+        "minutes_past_promise": 22.0,
+        "ticket_id": "TKT-50003",
+        "issue_code": "RIDER_DELAY",
+        "tier": "hop_pro",
+        "delivered": true
+      },
+      "r12_facts": {
+        "delivery_class": "standard",
+        "tier": "hop_pro",
+        "issue_code": "RIDER_DELAY",
+        "delivered": true,
+        "minutes_past_promise": 22.0,
+        "order_value": 1240.0
+      },
+      "source": "hop.genai.lookup_order"
+    },
+    "policy": {
+      "question": "When does a standard order count as late and what compensation does the customer get?",
+      "cited_chunk_ids": [
+        "04_Late_Delivery_Compensation_Standard.md#when-an-order-counts-as-late",
+        "04_Late_Delivery_Compensation_Standard.md#when-no-coupon-is-given",
+        "04_Late_Delivery_Compensation_Standard.md#overview",
+        "04_Late_Delivery_Compensation_Standard.md#coupon-amount",
+        "03_Late_Delivery_Compensation_Instant.md#when-an-order-counts-as-late"
+      ],
+      "answer": "A Standard order is late when it is delivered more than 20 minutes past its promise. The customer gets a base coupon of Rs 60.",
+      "source": "hop.genai.search_sop"
+    },
+    "adjudication": {
+      "is_late": true,
+      "fault": "rider",
+      "delivered": true,
+      "compensation_type": "COUPON",
+      "amount": 120.0,
+      "reason_code": "LATE_DELIVERY",
+      "reasoning": "1) The issue code RIDER_DELAY means the fault lies with the rider. 2) The order is late because 22 minutes past promise is strictly greater than the standard threshold of 20 minutes. 3) Rule c applies since the order is late. The base coupon amount for a standard order is Rs 60, and the tier multiplier for hop_pro is 2. Since the fault is with the rider, the coupon amount is 60 x 2 = 120. Thus, a coupon with this amount is given for late delivery."
+    }
+  },
+  "verifier": {
+    "agrees": true,
+    "decision": {
+      "fault": "rider",
+      "delivered": true,
+      "is_late": true,
+      "compensation_type": "COUPON",
+      "amount": 120.0,
+      "reason_code": "LATE_DELIVERY"
+    }
+  },
+  "verdict": {
+    "fault": "rider",
+    "delivered": true,
+    "is_late": true,
+    "compensation_type": "COUPON",
+    "amount": 120.0,
+    "reason_code": "LATE_DELIVERY"
+  },
+  "final_answer": "Order ORD-50003 was delivered 22.0 minutes past its 35-minute promise, which makes it late under the standard SOP (threshold 20 minutes). The fault is rider, so the customer gets a coupon of Rs 120.00."
+}

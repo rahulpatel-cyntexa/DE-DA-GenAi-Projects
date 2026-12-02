@@ -1,0 +1,39 @@
+bundle:
+  name: hop_capstone
+
+include:
+  - resources/*.yml
+
+sync:
+  exclude:
+    # workspace-asset backing files (pipeline, job, Genie space, data room)
+    # live in the repo folder but are not syncable (Invalid WSFS asset type)
+    - "*.db*.json"
+    - "**/*.db*.json"
+    - "*.geniespace.json"
+    - "**/*.geniespace.json"
+
+variables:
+  catalog:
+    description: Target catalog for this environment (hop_dev or hop_prod)
+    default: hop_dev
+  bronze_catalog:
+    description: Catalog holding the shared bronze source tables
+    default: hop
+  warehouse_id:
+    description: Serverless SQL warehouse used by the support app
+    default: '933ecd839574cf8e'
+
+targets:
+  dev:
+    default: true
+    mode: development
+    variables:
+      catalog: hop_dev
+
+  prod:
+    mode: production
+    variables:
+      catalog: hop_prod
+    workspace:
+      root_path: /Workspace/Users/rahulpatel@cyntexa.com/.bundle/${bundle.name}/${bundle.target}
