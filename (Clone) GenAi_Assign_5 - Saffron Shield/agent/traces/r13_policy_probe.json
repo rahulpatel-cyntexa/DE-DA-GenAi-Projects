@@ -1,0 +1,29 @@
+{
+  "probe_id": "r13_policy_probe",
+  "question": "How late does an Instant order have to be before the customer gets a coupon?",
+  "trace_id": "c59dcc89-dc04-41ee-9691-b1ecb34f65d7",
+  "tool_calls": [
+    {
+      "name": "hop.genai.search_sop",
+      "args": {
+        "query": "What is the threshold for lateness in Instant orders, as per the support SOP rules, that triggers the issuance of a coupon to the customer?"
+      },
+      "result_excerpt": "03_Late_Delivery_Compensation_Instant.md#coupon-amount; 03_Late_Delivery_Compensation_Instant.md#when-no-coupon-is-given; 03_Late_Delivery_Compensation_Instant.md#overview; 04_Late_Delivery_Compensation_Standard.md#when-no-coupon-is-given; 04_Late_Delivery_Compensation_Standard.md#coupon-amount"
+    },
+    {
+      "name": "hop.genai.search_sop",
+      "args": {
+        "query": "When does an Instant order count as late?"
+      },
+      "result_excerpt": "03_Late_Delivery_Compensation_Instant.md#when-an-order-counts-as-late; 03_Late_Delivery_Compensation_Instant.md#overview; 03_Late_Delivery_Compensation_Instant.md#coupon-amount; 04_Late_Delivery_Compensation_Standard.md#when-an-order-counts-as-late; 03_Late_Delivery_Compensation_Instant.md#when-no-c"
+    }
+  ],
+  "final_answer": "An Instant order is late when it is delivered more than 5 minutes past its promise.",
+  "cited_chunk_ids": [
+    "03_Late_Delivery_Compensation_Instant.md#coupon-amount",
+    "03_Late_Delivery_Compensation_Instant.md#when-no-coupon-is-given",
+    "03_Late_Delivery_Compensation_Instant.md#overview",
+    "03_Late_Delivery_Compensation_Instant.md#when-an-order-counts-as-late",
+    "04_Late_Delivery_Compensation_Standard.md#when-no-coupon-is-given"
+  ]
+}

@@ -1,0 +1,18 @@
+resources:
+  pipelines:
+    hop_sdp:
+      name: hop_sdp_${var.catalog}
+      catalog: ${var.catalog}
+      schema: silver
+      serverless: true
+      photon: true
+      channel: current
+      continuous: false
+      root_path: ../hop_pipeline
+      libraries:
+        - glob:
+            include: ../hop_pipeline/transformations/**
+      configuration:
+        # pipeline parameter: replaces the static catalog name in the
+        # transformation files; bronze sources stay in the shared hop catalog
+        catalog: ${var.bronze_catalog}

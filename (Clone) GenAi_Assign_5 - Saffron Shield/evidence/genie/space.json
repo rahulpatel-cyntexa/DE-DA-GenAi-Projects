@@ -1,0 +1,36 @@
+{
+  "space_id": "01f1ed60cf62184a93245897b697d841",
+  "display_name": "Hop Analytics Data Warehouse Overview",
+  "run_as_type": "VIEWER",
+  "warehouse_id": "933ecd839574cf8e",
+  "source_tables": [
+    "hop.analytics.dim_customer",
+    "hop.analytics.dim_date",
+    "hop.analytics.dim_restaurant",
+    "hop.analytics.dim_zone",
+    "hop.analytics.fact_orders",
+    "hop.analytics.mv_orders"
+  ],
+  "instructions": "## Data\n\n- hop.analytics is a star schema. fact_orders has one row per placed order; join it to dim_date, dim_zone, dim_customer and dim_restaurant using the pre-defined relationships — never invent join keys.\n- dim_date covers 2026-06-01 through 2026-08-31 (frozen as-of date 2026-08-31). Filter a month with a month_start equality such as DATE'2026-07-01', or a range on full_date.\n- dim_restaurant is SCD2: one row per version with is_current marking the latest. fact_orders.restaurant_sk already points at the version in force when the order was placed, so aggregate over it directly.\n- mv_orders is a Unity Catalog metric view with one row per delivery_class. For class-level headline metrics (order count, delivered orders, cancellation rate, average delivery minutes, late rate, GMV) query it with MEASURE(...) and GROUP BY ALL (see the \"headline metrics\" example) instead of recomputing from fact_orders.\n- Rates are fractions between 0 and 1 — round to 4 decimals for reporting. Money values are rupees. Times are minutes.\n\n## Business rules\n\n- Status is only 'delivered' or 'cancelled'. Cancelled orders are never late and have no delivery minutes or GMV.\n- An order counts as late when it matches the \"Late delivered orders\" filter snippet: the actual delivery ran past the promised window by more than the class allowance, measured from order acceptance. The allowance is 5 minutes for instant orders and 20 minutes for standard orders. Cancelled orders are excluded from late-rate denominators.\n- Cities come from the delivery zone (dim_zone.city). Customer attributes (tier) come from dim_customer.",
+  "joins": [
+    {"base_table": "hop.analytics.fact_orders", "joined_table": "hop.analytics.dim_zone", "on": "fact_orders.zone_sk = dim_zone.zone_sk", "cardinality": "many_to_one"},
+    {"base_table": "hop.analytics.fact_orders", "joined_table": "hop.analytics.dim_date", "on": "fact_orders.placed_date_key = dim_date.date_key", "cardinality": "many_to_one"},
+    {"base_table": "hop.analytics.fact_orders", "joined_table": "hop.analytics.dim_customer", "on": "fact_orders.customer_sk = dim_customer.customer_sk", "cardinality": "many_to_one"},
+    {"base_table": "hop.analytics.fact_orders", "joined_table": "hop.analytics.dim_restaurant", "on": "fact_orders.restaurant_sk = dim_restaurant.restaurant_sk", "cardinality": "many_to_one"}
+  ],
+  "sql_filter_snippets": [
+    {"title": "Late delivered orders", "code": "f.status = 'delivered' AND f.minutes_past_promise > CASE WHEN f.delivery_class = 'instant' THEN 5 ELSE 20 END"}
+  ],
+  "sql_examples": [
+    {"question": "What share of delivered Instant orders were late?", "sql": "SELECT round(count_if(f.minutes_past_promise > 5) / count(*), 4) AS late_share FROM hop.analytics.fact_orders f WHERE f.status = 'delivered' AND f.delivery_class = 'instant'"},
+    {"question": "What is the late rate of delivered orders in each city?", "sql": "SELECT z.city, round(count_if(f.status = 'delivered' AND f.minutes_past_promise > CASE WHEN f.delivery_class = 'instant' THEN 5 ELSE 20 END) / count_if(f.status = 'delivered'), 4) AS late_rate FROM hop.analytics.fact_orders f JOIN hop.analytics.dim_zone z ON f.zone_sk = z.zone_sk GROUP BY z.city"},
+    {"question": "How many orders were placed in August 2026?", "sql": "SELECT count(*) AS orders FROM hop.analytics.fact_orders f JOIN hop.analytics.dim_date d ON f.placed_date_key = d.date_key WHERE d.month_start = DATE'2026-08-01'"},
+    {"question": "What are the headline metrics for each delivery class?", "sql": "SELECT delivery_class, MEASURE(order_count) AS order_count, MEASURE(delivered_orders) AS delivered_orders, MEASURE(cancellation_rate) AS cancellation_rate, MEASURE(avg_delivery_minutes) AS avg_delivery_minutes, MEASURE(late_rate) AS late_rate, MEASURE(gmv) AS gmv FROM hop.analytics.mv_orders GROUP BY ALL"}
+  ],
+  "starter_questions": [
+    "How many orders were placed in August 2026?",
+    "What are the headline metrics for each delivery class?",
+    "What is the late rate of delivered orders in each city?"
+  ],
+  "benchmarks": "See benchmark_run.json — 10 benchmarks (B01–B10, PDF B8.1–B8.10), all scored 100 in run 01f1ed63a66b1f7da451776fd192a5fb."
+}

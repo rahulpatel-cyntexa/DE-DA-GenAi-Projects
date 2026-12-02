@@ -1,0 +1,6 @@
+# Databricks workspace-asset backing files - unsupported by Git folders
+# (jobs created in the repo show up as *.dbjob.json, pipelines as
+# *.dbpipeline.json, Genie spaces as *.geniespace.json; git cannot index them)
+*.dbjob.json
+*.dbpipeline.json
+*.geniespace.json
